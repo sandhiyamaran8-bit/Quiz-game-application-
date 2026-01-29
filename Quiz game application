@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Game</title>
+
+  <!-- CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .quiz-container {
+      background: white;
+      padding: 20px;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    #question {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .option {
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
+      background: #eee;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .option:hover {
+      background: #ddd;
+    }
+
+    #nextBtn {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      display: none;
+    }
+
+    #score {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="quiz-container">
+    <h1>Quiz Game</h1>
+    <div id="question"></div>
+    <div id="options"></div>
+    <button id="nextBtn">Next</button>
+    <div id="score"></div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const quizData = [
+      {
+        question: "What does HTML stand for?",
+        options: [
+          "Hyper Text Markup Language",
+          "High Text Machine Language",
+          "Hyperlinks Text Mark Language",
+          "Home Tool Markup Language"
+        ],
+        correct: 0
+      },
+      {
+        question: "Which language is used for styling web pages?",
+        options: ["HTML", "JQuery", "CSS", "XML"],
+        correct: 2
+      },
+      {
+        question: "Which is not a programming language?",
+        options: ["Python", "Java", "HTML", "C++"],
+        correct: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+    const scoreEl = document.getElementById("score");
+
+    loadQuestion();
+
+    function loadQuestion() {
+      optionsEl.innerHTML = "";
+      scoreEl.innerHTML = "";
+      nextBtn.style.display = "none";
+
+      const q = quizData[currentQuestion];
+      questionEl.innerText = q.question;
+
+      q.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = option;
+        btn.className = "option";
+        btn.onclick = () => checkAnswer(index);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quizData[currentQuestion].correct) {
+        score++;
+      }
+      nextBtn.style.display = "block";
+    }
+
+    nextBtn.onclick = () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        questionEl.innerText = "Quiz Finished!";
+        optionsEl.innerHTML = "";
+        scoreEl.innerText = `Your Score: ${score} / ${quizData.length}`;
+        nextBtn.style.display = "none";
+      }
+    };
+  </script>
+
+</body>
+</html>
